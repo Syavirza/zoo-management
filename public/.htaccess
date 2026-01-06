@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Jika file atau folder ada, akses langsung
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect semua ke index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
